@@ -4,11 +4,12 @@ namespace App\Http\Controllers\Hr;
 
 use App\Http\Controllers\Controller;
 use App\Models\LeaveRequest;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 
 class LeaveRequestController extends Controller
 {
-    public function approve(LeaveRequest $leaveRequest)
+    public function approve(LeaveRequest $leaveRequest): RedirectResponse
     {
         $leaveRequest->update([
             'status' => 'approved',
@@ -22,11 +23,10 @@ class LeaveRequestController extends Controller
         );
     }
 
-
     public function reject(
         Request $request,
         LeaveRequest $leaveRequest
-    ) {
+    ): RedirectResponse {
         $validated = $request->validate([
             'hr_comment' => [
                 'nullable',
@@ -42,8 +42,7 @@ class LeaveRequestController extends Controller
 
             'reviewed_at' => now(),
 
-            'hr_comment' =>
-                $validated['hr_comment'] ?? null,
+            'hr_comment' => $validated['hr_comment'] ?? null,
         ]);
 
         return back()->with(

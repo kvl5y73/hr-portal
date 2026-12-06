@@ -2,12 +2,14 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Contracts\View\View;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 
 class LeaveRequestController extends Controller
 {
     // Show the logged-in employee's requests
-    public function index()
+    public function index(): View
     {
         $requests = auth()
             ->user()
@@ -18,16 +20,14 @@ class LeaveRequestController extends Controller
         return view('leave.index', compact('requests'));
     }
 
-
     // Show the request form
-    public function create()
+    public function create(): View
     {
         return view('leave.create');
     }
 
-
     // Save a new request
-    public function store(Request $request)
+    public function store(Request $request): RedirectResponse
     {
         $validated = $request->validate([
             'type' => [
@@ -65,5 +65,4 @@ class LeaveRequestController extends Controller
                 'Your request has been sent to HR.'
             );
     }
-    
 }

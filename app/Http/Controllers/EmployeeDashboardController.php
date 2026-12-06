@@ -2,9 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Contracts\View\View;
+use Illuminate\Http\RedirectResponse;
+
 class EmployeeDashboardController extends Controller
 {
-    public function index()
+    public function index(): View|RedirectResponse
     {
         if (auth()->user()->role === 'hr') {
             return redirect()->route('hr.dashboard');
